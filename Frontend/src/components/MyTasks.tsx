@@ -18,7 +18,9 @@ function MyTasks({ tasks }: MyTasksProps) {
     <div>MyTasks</div>
     <div>{
     tasks.beforeGo?.map((task) => 
-        <li key={task}>{task}</li>)
+        <li 
+         className="list-none"
+         key={task}>{task}</li>)
         }</div>
     </>
   )

@@ -1,0 +1,8 @@
+{
+  "nombre": "José Pedro",
+  "apellido": "Lorenzini",
+  "profesion": "Desarrollador Full Stack",
+  "lenguajes": ["JavaScript", "TypeScript", "PHP"],
+  "tecnologias": ["Node.js", "React", "Laravel", "MongoDB"],
+  "aprendiendo": ["TypeScript", "node:fs"]
+}

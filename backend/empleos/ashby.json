@@ -1,0 +1,10 @@
+{
+  "id": 4,
+  "nombre": "Ashby",
+  "dominio": "jobs.ashbyhq.com",
+  "puesto": "AI Engineer",
+  "region": "LATAM",
+  "modalidad": null,
+  "consulta": "site:jobs.ashbyhq.com \"AI Engineer\" \"LATAM\"",
+  "urlBusqueda": "https://www.google.com/search?q=site%3Ajobs.ashbyhq.com%20%22AI%20Engineer%22%20%22LATAM%22"
+}

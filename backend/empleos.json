@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "nombre": "Greenhouse",
+    "dominio": "https://greenhouse.io",
+    "puesto": "Backend Engineer",
+    "region": "LATAM",
+    "modalidad": null,
+    "consulta": "site:greenhouse.io \"Backend Engineer\" \"LATAM\"",
+    "urlBusqueda": "https://www.google.com/search?q=site%3Agreenhouse.io%20%22Backend%20Engineer%22%20%22LATAM%22"
+  },
+  {
+    "id": 2,
+    "nombre": "Lever",
+    "dominio": "https://lever.co",
+    "puesto": "Frontend Developer",
+    "region": null,
+    "modalidad": "Remoto",
+    "consulta": "site:lever.co \"Frontend Developer\" \"Remote\"",
+    "urlBusqueda": "https://www.google.com/search?q=site%3Alever.co%20%22Frontend%20Developer%22%20%22Remote%22"
+  },
+  {
+    "id": 3,
+    "nombre": "Workable",
+    "dominio": "https://apply.workable.com",
+    "puesto": "QA Engineer",
+    "region": null,
+    "modalidad": "Remoto",
+    "consulta": "site:apply.workable.com \"QA Engineer\" \"Remote\"",
+    "urlBusqueda": "https://www.google.com/search?q=site%3Aapply.workable.com%20%22QA%20Engineer%22%20%22Remote%22"
+  },
+  {
+    "id": 4,
+    "nombre": "Ashby",
+    "dominio": "https://jobs.ashbyhq.com",
+    "puesto": "AI Engineer",
+    "region": "LATAM",
+    "modalidad": null,
+    "consulta": "site:jobs.ashbyhq.com \"AI Engineer\" \"LATAM\"",
+    "urlBusqueda": "https://www.google.com/search?q=site%3Ajobs.ashbyhq.com%20%22AI%20Engineer%22%20%22LATAM%22"
+  },
+  {
+    "id": 5,
+    "nombre": "Workday",
+    "dominio": "https://myworkdayjobs.com",
+    "puesto": "Data Engineer",
+    "region": null,
+    "modalidad": "Remoto",
+    "consulta": "site:myworkdayjobs.com \"Data Engineer\" \"Remote\"",
+    "urlBusqueda": "https://www.google.com/search?q=site%3Amyworkdayjobs.com%20%22Data%20Engineer%22%20%22Remote%22"
+  },
+  {
+    "id": 6,
+    "nombre": "SmartRecruiters",
+    "dominio": "https://jobs.smartrecruiters.com",
+    "puesto": "DevOps Engineer",
+    "region": null,
+    "modalidad": "Remoto",
+    "consulta": "site:jobs.smartrecruiters.com \"DevOps Engineer\" \"Remote\"",
+    "urlBusqueda": "https://www.google.com/search?q=site%3Ajobs.smartrecruiters.com%20%22DevOps%20Engineer%22%20%22Remote%22"
+  }
+]

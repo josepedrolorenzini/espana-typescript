@@ -63,13 +63,19 @@ export default function Submit({ onAddTask }: SubmitProps) {
         <h1>Submit New Task Form</h1>
          <form  onSubmit={handleSubmit}>
           <label htmlFor="URL">URL:</label>
-          <input type="text" id="URL" name="URL" required />
+          <input 
+          className="border-2 border-gray-700 focus:border-pink-600"
+          type="text" id="URL" name="URL" required />
           <br />
           <label htmlFor="taskAdded">Added:</label>
-          <input type="text" id="taskAdded" name="taskAdded" required />
+          <input 
+          className="border-2 border-gray-700 focus:border-pink-600"
+          type="text" id="taskAdded" name="taskAdded" required />
           <br />
           <label htmlFor="userName">User Name:</label>
-          <input type="text" id="userName" name="userName" required />
+          <input 
+          className="border-2 border-gray-700 focus:border-pink-600"
+          type="text" id="userName" name="userName" required />
           <br />
           <button type="submit">Submit</button>
         </form>

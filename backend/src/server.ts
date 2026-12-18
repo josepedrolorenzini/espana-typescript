@@ -3,6 +3,8 @@ import * as http from "node:http";
 import { connectDB } from "./db/mongodbConn.js";
 import type { Db } from "mongodb";
 import fs from 'node:fs/promises';
+import type {MetaGraph} from "./types/metaGraph.js";
+import { console } from "inspector/promises";
 
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -11,7 +13,7 @@ async function startServer() {
     // Connect once when server starts
     const db: Db = await connectDB();
 
-    const server = http.createServer(async (req, res) => {
+    const server = http.createServer( async (req, res) => {
 
       // CORS
       res.setHeader( "Access-Control-Allow-Origin", "http://localhost:5173" );
@@ -28,6 +30,63 @@ async function startServer() {
       if (req.method === "GET" && req.url === "/") {
         res.writeHead(200, {  "Content-Type": "text/plain" });
         res.end("Hello World!");
+        return;
+      }
+
+      // using fetch 
+      if (req.method === "GET" && req.url?.startsWith("/api/gettypicode")) {
+        try {
+        const urlParams = new URLSearchParams(req.url.split('?')[1]);
+        const id = urlParams.get('id');
+        const apiUrl = id
+  ? `https://jsonplaceholder.typicode.com/todos/${id}`
+  : "https://jsonplaceholder.typicode.com/todos";
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(data));
+        }  
+        catch (error) {
+          console.error("Error fetching data from Typicode:", error);
+          res.writeHead(500, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: "Internal Server Error" }));
+        }
+        return;
+      }
+
+
+      // using GraphQL meta 
+      if(req.method === "GET" && req.url?.startsWith("/api/meta")) {
+        
+        try {
+
+          const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
+
+          if (!accessToken) {
+            throw new Error("Facebook access token is missing");
+          }
+
+        const url = `https://graph.facebook.com/v27.0/me?fields=id,name,email,about&access_token=${accessToken}`; 
+
+        const response = await fetch(url, {
+          method:"GET",
+          headers: {
+             "Authorization": `Bearer ${accessToken}`,
+             "Accept": "application/json"} ,
+        });
+
+        const data: MetaGraph = await response.json();
+        console.log("Facebook Graph API response:", data);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(data));
+
+        } catch (error) {
+          console.error("Error fetching Facebook data:", error);
+          res.writeHead(500, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: "Internal Server Error" }));
+        }
+        return;
+
       }
 
       // Read files

@@ -22,9 +22,14 @@
     "typescript": "^7.0.2",
     "typescript-eslint": "^8.76.0"
   },
+  "pnpm": {
+    "overrides": {
+      "nodemon>minimatch": "^11.0.13"
+    }
+  },
   "dependencies": {
     "dotenv": "^18.0.9",
-    "mongodb": "^7.8.0",
+    "mongodb": "^7.10.1",
     "nodemon": "^3.1.14"
   }
 }

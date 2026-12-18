@@ -1,11 +1,11 @@
 export interface CoinPrices {
   bitcoin?: {
-    usd: number;
+    usd: number | string;
   };
   ethereum?: {
-    usd: number;
+    usd: number | string;
   };
   solana?: {
-    usd: number;
+    usd: number | string;
   };
 }

@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import type { CoinPrices } from "../types/coinGeckoTypes";
+import type { CoinPrices } from "../../types/coinGeckoTypes";
 const apiUrl = import.meta.env.VITE_COINGECKO_BTC_API_URL;
 
 function CoinGeckoFetch({
     inputCoin='bitcoin' ,
     coinName
 }:{
-        inputCoin?:keyof CoinPrices
+         inputCoin?:keyof CoinPrices ,
+        // inputCoin:string,
         coinName: string
     }) {
   

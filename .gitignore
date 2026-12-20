@@ -47,3 +47,6 @@ Thumbs.db
 
 # archivos
 credentials.json
+
+# carpetas
+src/commands

@@ -33,6 +33,22 @@ async function startServer() {
         return;
       }
 
+      //rick morty json
+      if (req.method === "GET" && req.url === "/api/rickmorty") {
+        try {
+        const rickMortyURL = "https://rickandmortyapi.com/api/character" ;
+        const response = await fetch(rickMortyURL);
+        const data = await response.json(); 
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(data));
+        } catch (error) {
+          console.error("Error fetching data from Rick and Morty API:", error);
+          res.writeHead(500, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: "Internal Server Error" }));
+        }
+        return;
+      }
+
       // using fetch 
       if (req.method === "GET" && req.url?.startsWith("/api/gettypicode")) {
         try {
@@ -56,11 +72,60 @@ async function startServer() {
 
 
       // using GraphQL meta 
-      if(req.method === "GET" && req.url?.startsWith("/api/meta")) {
+      if (req.method === "GET" && req.url?.split("?")[0] === "/api/metaGraphPage") {
+        const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
+
+        if (!accessToken) {
+          res.writeHead(500, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: "Facebook access token is missing" }));
+          return;
+        }
+
+        try {
+          const host = "graph.facebook.com";
+          const apiVersion = 'v27.0';
+          const fbUrl = new URL(`https://${host}/${apiVersion}/me/posts`);
+
+          fbUrl.searchParams.set(
+            "fields",
+            "id,message,created_time,story,full_picture,permalink_url",
+          );
+          fbUrl.searchParams.set("limit", "100");
+
+          const fbResponse = await fetch(fbUrl,{
+            method: "GET",
+            headers: {
+              "Authorization": `Bearer ${accessToken}`,
+              "Accept": "application/json",
+            },
+          })
+          const fbData = await fbResponse.json();
+
+          console.log("Facebook Graph API response:", fbData);
+          if (!fbResponse.ok) {
+            res.writeHead(fbResponse.status, { "Content-Type": "application/json" });
+            res.end(JSON.stringify(fbData));
+            return;
+          }
+
+          res.writeHead(200, { "Content-Type": "application/json" });
+          res.end(JSON.stringify(fbData));
+          
+        } catch (error) {
+          console.error("Error fetching Facebook data:", error);
+          res.writeHead(500, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: "Internal Server Error" }));
+        }
+        return;
+
+      }
+
+      // profile page
+      if (req.method === "GET" && req.url?.split("?")[0] === "/api/meta") {
         
         try {
 
-          const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
+          const accessToken = process.env.FACEBOOK_Profile_ACCESS_TOKEN;
 
           if (!accessToken) {
             throw new Error("Facebook access token is missing");

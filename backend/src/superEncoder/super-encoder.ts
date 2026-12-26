@@ -1,20 +1,36 @@
 // Import the encryptors functions here.
-const {
-  caesarCipher,
-  symbolCipher,
-  reverseCipher,
-} = require("./encryptors.js");
+import { caesarCipher, symbolCipher, reverseCipher } from "./encryptors.js";
+// const {
+//   caesarCipher,
+//   symbolCipher,
+//   reverseCipher,
+// } = require("./encryptors.js");
+
 // Encryption Functions
 /////////////////////////////////////////////
 
 const encodeMessage = (str: any) => {
   // Use the encryptor functions here.
-  return reverseCipher(symbolCipher(caesarCipher(str, 25)));
+  try {
+    const encodedMessage = reverseCipher(symbolCipher(caesarCipher(str, 25)));
+    console.log("Encoded message:", encodedMessage);
+    return reverseCipher(symbolCipher(caesarCipher(str, 25)));
+  } catch (error) {
+    console.error("Error encoding message:", error);
+    throw new Error("Error encoding message: " + error);
+  }
 };
 
 const decodeMessage = (str: any) => {
   // Use the encryptor functions here.
-  return caesarCipher(symbolCipher(reverseCipher(str)), -25);
+  try {
+    const decodedMessage = reverseCipher(symbolCipher(caesarCipher(str, 25)));
+    console.log("Decoded message:", decodedMessage);
+    return caesarCipher(symbolCipher(reverseCipher(str)), -25);
+  } catch (error) {
+    console.error("Error decoding message:", error);
+    throw new Error("Error decoding message: " + error);
+  }
 };
 
 // User input / output.

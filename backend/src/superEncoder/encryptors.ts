@@ -59,8 +59,10 @@ const reverseCipher = (sentence: string | any | number) => {
   return words.join(" ");
 };
 
-module.exports = {
-  caesarCipher,
-  symbolCipher,
-  reverseCipher,
-};
+// module.exports = {
+//   caesarCipher,
+//   symbolCipher,
+//   reverseCipher,
+// };
+
+export { caesarCipher, symbolCipher, reverseCipher };
